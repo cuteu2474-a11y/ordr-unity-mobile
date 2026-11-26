@@ -205,6 +205,7 @@ namespace Ordr.Mobile.Combat
         public SourceFusionNativeWorldCheckpoint FusionNative;
         public SourceUtaOwnerCheckpoint Uta;
         public SourceBulkOwnerCheckpoint BulkOwners;
+        public SourceAkainuCheckpoint Akainu = new SourceAkainuCheckpoint();
         public SourceKingKobyOwnerCheckpoint KingKoby =
             new SourceKingKobyOwnerCheckpoint();
         public List<SourceCombatActorCheckpoint> Actors =
@@ -660,14 +661,6 @@ namespace Ordr.Mobile.Combat
             if (sourceModelMarcoVerifiedForm != null)
                 throw new NotSupportedException(
                     "외부 마르코 원본 형태 목격자 재연결 전에는 저장할 수 없습니다.");
-            // Bq9 preserves per-target stacks after the anonymous Bq8 hit.
-            // Without its owner ledger, a resumed Akainu would restart
-            // the counter and could deliver a different follow-up.
-            if (sourceAkainuBossTargets.Count != 0 ||
-                sourceAkainuBossStacks.Count != 0 ||
-                sourceAkainuBossSerial != 0)
-                throw new NotSupportedException(
-                    "아카이누 Bq9 중첩/연속 타격의 저장 목격자가 아직 없습니다.");
             int covered = 0;
             foreach (var summon in sourceTemporarySummons)
             {
@@ -1087,6 +1080,7 @@ namespace Ordr.Mobile.Combat
             ValidateSourceBulkOwners(state);
             ValidateSourceBulkDelayedState(state);
             ValidateSourceAdditionalTimedState(state);
+            ValidateAkainuState(state);
             ValidateKingKobyState(state);
             ValidateMariaPulseState(state);
             ValidateKumaAutoMissileState(state);
@@ -1195,6 +1189,7 @@ namespace Ordr.Mobile.Combat
             RestoreSourceSidecars(state);
             RestoreManualOwners(state);
             RestoreSourceBulkOwners(state.BulkOwners);
+            RestoreAkainu(state.Akainu);
             RestoreKingKobyOwners(state.KingKoby);
             attackPipeline.RestoreState(state.Attacks);
             effectExecutor.RestoreTimedState(state.Timed,
@@ -1259,6 +1254,7 @@ namespace Ordr.Mobile.Combat
                 FusionNative = CaptureSourceFusionNativeOwners(),
                 Uta = CaptureSourceUtaOwners(),
                 BulkOwners = CaptureSourceBulkOwners(),
+                Akainu = CaptureAkainu(),
                 KingKoby = CaptureKingKobyOwners()
             };
             var ids = new List<long>(characters.Keys);
@@ -1429,6 +1425,7 @@ namespace Ordr.Mobile.Combat
             ValidateSourceBulkOwners(draft);
             ValidateSourceBulkDelayedState(draft);
             ValidateSourceAdditionalTimedState(draft);
+            ValidateAkainuState(draft);
             ValidateKingKobyState(draft);
             foreach (var assignment in sharedObjectiveDeployed)
             {

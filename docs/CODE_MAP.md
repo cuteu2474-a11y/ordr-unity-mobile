@@ -27,7 +27,7 @@
 
 - 흰수염 I-12/나루토 RN-02/조로 TR-20의 추가 지연 둔화·주기 공격 복원: `Assets/Scripts/Combat/CharacterCombatRuntime.SourceAdditionalTimedSaveState.cs`; 생성 `.SourceModelAdditionalAutoSkills.cs`/`.SourceModelSeventhSkills.cs`, 큐 복원 `.SourceModelTooltipManualActions.cs`, 전투/코어 검증 `.SaveState.cs`/`Assets/Scripts/Core/OrdrCoreCheckpoint.cs`. 조로 버프는 실행 시 재계산합니다.
 
-- 킹 L-34 평타 지속피해·카타쿠리 LI-08 버프·코비 TR-24 비보유 분신의 타입 예약 및 소유자 장부: `Assets/Scripts/Combat/CharacterCombatRuntime.SourceKingKobySaveState.cs`; 현장 적용 `.SourceModelThirtiethSkills.cs`/`.SourceModelSeventhSkills.cs`/`.SourceModelTemporarySkills.cs`, 복원 분기 `.SourceModelTooltipManualActions.cs`, 코어 교차검증 `.SaveState.cs`/`Assets/Scripts/Core/OrdrCoreCheckpoint.cs`. strict payload `OrdrCheckpointBinaryCodec` v20. 아카이누 Bq9 미복원 소유권은 저장 거부 경계에서 명시 차단.
+- 킹 L-34 평타 지속피해·카타쿠리 LI-08 버프·코비 TR-24 비보유 분신의 타입 예약 및 소유자 장부: `Assets/Scripts/Combat/CharacterCombatRuntime.SourceKingKobySaveState.cs`; 현장 적용 `.SourceModelThirtiethSkills.cs`/`.SourceModelSeventhSkills.cs`/`.SourceModelTemporarySkills.cs`, 복원 분기 `.SourceModelTooltipManualActions.cs`, 코어 교차검증 `.SaveState.cs`/`Assets/Scripts/Core/OrdrCoreCheckpoint.cs`. 아카이누 H-17의 중첩·Bq8 타격 복원은 `CharacterCombatRuntime.SourceAkainuSaveState.cs`에서 처리합니다. strict binary v21.
 
 ## 저장·비공개 복원 경로
 

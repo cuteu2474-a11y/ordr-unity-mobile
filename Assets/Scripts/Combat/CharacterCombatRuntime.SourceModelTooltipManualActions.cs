@@ -472,6 +472,7 @@ namespace Ordr.Mobile.Combat
                     RestoreBulkDelayedAction(kind, payload, casterId, targetId) ??
                     RestoreSourceAdditionalTimedEffect(kind, payload,
                         casterId, targetId) ??
+                    RestoreAkainuHit(kind, payload, casterId, targetId) ??
                     RestoreKingKobyTimed(kind, payload, casterId, targetId);
             }
             long id, token, lane;

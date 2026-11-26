@@ -7,10 +7,8 @@ namespace Ordr.Mobile.Combat
 {
     public sealed partial class CharacterCombatRuntime
     {
-        private readonly Dictionary<long, string> sourceAkainuBossTargets =
-            new Dictionary<long, string>();
-        private readonly Dictionary<long, int> sourceAkainuBossStacks =
-            new Dictionary<long, int>();
+        private readonly Dictionary<long, SourceAkainuStack> sourceAkainuStacks =
+            new Dictionary<long, SourceAkainuStack>();
         private long sourceAkainuBossSerial;
         private Func<long, double?> sourceModelRankyakuFacing;
 
@@ -48,8 +46,7 @@ namespace Ordr.Mobile.Combat
 
         private void ForgetSourceAkainuBoss(long actorId)
         {
-            sourceAkainuBossTargets.Remove(actorId);
-            sourceAkainuBossStacks.Remove(actorId);
+            sourceAkainuStacks.Remove(actorId);
         }
 
         // Bq9 opens Bq8 on bosses, or on A903/enraged targets before the
@@ -58,15 +55,9 @@ namespace Ordr.Mobile.Combat
         private void ExecuteSourceAkainuBossDeclared(CharacterInstance actor,
             SpatialCombatEnemy target)
         {
-            int stacks;
-            string lastTarget;
-            if (sourceAkainuBossTargets.TryGetValue(actor.Id, out lastTarget) &&
-                lastTarget == target.Id &&
-                sourceAkainuBossStacks.TryGetValue(actor.Id, out stacks))
-                stacks = checked(stacks + 1);
-            else stacks = 1;
-            sourceAkainuBossTargets[actor.Id] = target.Id;
-            sourceAkainuBossStacks[actor.Id] = stacks;
+            SourceAkainuStack previous;
+            int stacks = sourceAkainuStacks.TryGetValue(actor.Id, out previous) &&
+                previous.Enemy == target.Id ? checked(previous.Stacks + 1) : 1;
 
             var position = roster.Get(actor.Id);
             double dx = target.X - position.X, dy = target.Y - position.Y;
@@ -80,33 +71,18 @@ namespace Ordr.Mobile.Combat
             double impactX = target.X, impactY = target.Y;
             // Bq8: Bdi boss gets 2.5m × stack; A903/enraged instead
             // receives an additional 18% of its maximum health as Chaos.
-            SourceScriptHit finisher = target.Kind == CharacterEnemyKind.Boss
-                ? new SourceScriptHit(SourceScriptHitShape.Direct,
-                    0, 0, 2500000.0 * stacks, 1, 1,
-                    Ordr323AttackType.Spells)
-                : new SourceScriptHit(SourceScriptHitShape.Direct,
-                    0, 0, 0, 1, 1, Ordr323AttackType.Chaos,
-                    enragedMaxHealthPercent: 18);
-            var packet = new SourceScriptAttackSpec("H-17", "h03Z",
-                "Bq8", 1, 1, Array.Empty<SourceScriptHit>(),
-                new[] {
-                    new SourceScriptHit(SourceScriptHitShape.Direct,
-                        0, 0, 250000.0 * stacks, 1, 1,
-                        Ordr323AttackType.Spells),
-                    new SourceScriptHit(SourceScriptHitShape.Circle,
-                        500, 0, 100000, 1, 1, Ordr323AttackType.Spells),
-                    finisher
-                }, null);
-            if (sourceAkainuBossSerial == long.MaxValue)
-                throw new OverflowException("히든 아카이누 보스 공격 예약 순번 초과");
-            long serial = ++sourceAkainuBossSerial;
-            effectExecutor.SchedulePracticeSourceAttack(InstanceKey(actor.Id),
-                "practice-akainu-boss:" + actor.Id + ":" + serial,
-                delay, () => {
-                    if (CanFinishSourceModelDelayedAttack(actor.Id, lane, revision))
-                        ApplySourceScriptHits(actor, target, packet,
-                            packet.OnProc, impactX, impactY);
-                });
+            long serial = checked(sourceAkainuBossSerial + 1);
+            var cast = new SourceAkainuImpact {
+                Owner = actor.Id, Serial = serial, Enemy = target.Id,
+                TargetKind = target.Kind, Stacks = stacks, X = impactX, Y = impactY,
+                Lane = lane, Revision = revision, CastAt = effectExecutor.Time,
+                Delay = delay
+            };
+            ScheduleAkainuImpact(actor, target, cast);
+            sourceAkainuBossSerial = serial;
+            sourceAkainuStacks[actor.Id] = new SourceAkainuStack {
+                Owner = actor.Id, Enemy = target.Id, Stacks = stacks
+            };
             events.Add(new CharacterCombatEvent(
                 CharacterCombatEventType.SkillActivated,
                 InstanceKey(actor.Id), target.Id, "아카이누 · 보스 연속 타격",
@@ -556,6 +532,8 @@ namespace Ordr.Mobile.Combat
             double? rankyakuFacingDegrees = null)
         {
             var found = new List<SpatialCombatEnemy>();
+            if (primary == null && (hit.Shape != SourceScriptHitShape.Circle ||
+                !pinnedX.HasValue || !pinnedY.HasValue)) return found;
             if (hit.Shape == SourceScriptHitShape.Direct)
             {
                 SpatialCombatEnemy current;
@@ -573,8 +551,8 @@ namespace Ordr.Mobile.Combat
                 hit.MaxTargets > 0)
                 return RemainingNativeTargets(actor, position.X, position.Y,
                     hit.Radius, hit.MaxTargets);
-            double dx = primary.X - position.X;
-            double dy = primary.Y - position.Y;
+            double dx = (primary?.X ?? pinnedX.Value) - position.X;
+            double dy = (primary?.Y ?? pinnedY.Value) - position.Y;
             double length = Math.Sqrt(dx * dx + dy * dy);
             // ANfl targets a unit within Rng1 and fans out from the dummy
             // at the attacker; DataC1 is the independent cone reach.
