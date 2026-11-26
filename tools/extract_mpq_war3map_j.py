@@ -8,6 +8,7 @@ Usage: python3 tools/extract_mpq_war3map_j.py map.w3x --output /tmp/war3map.j --
 import argparse
 import bz2
 import hashlib
+import json
 from pathlib import Path
 import struct
 import zlib
@@ -148,12 +149,28 @@ def extract_jass(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("map", type=Path)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=Path)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--check-registered-map", action="store_true",
+                       help="verify the current source file without extracting a member")
     parser.add_argument("--member", default="war3map.j",
                         help="MPQ member path; default war3map.j")
-    parser.add_argument("--verify-2323c", action="store_true",
+    group.add_argument("--verify-2323c", action="store_true",
                         help="require the exact original map and JASS checksums")
     options = parser.parse_args()
+    if options.check_registered_map:
+        if options.output is not None or options.member != "war3map.j":
+            parser.error("--check-registered-map only checks the input map")
+        registry = Path(__file__).resolve().parents[1] / "data" / "sources.json"
+        source = json.loads(registry.read_text(encoding="utf-8"))
+        original = source["originalMap"]
+        if (options.map.stat().st_size != original["sizeBytes"] or
+                checksum(options.map) != original["sha256"]):
+            parser.error("File does not match the registered " + source["gameVersion"] + " map")
+        print(source["gameVersion"], original["sha256"])
+        return
+    if options.output is None:
+        parser.error("--output is required for extraction")
     if options.verify_2323c and checksum(options.map) != MAP_SHA:
         raise ValueError("This is not the pinned ORDR S2 2.323[C] map")
     content = extract_member(options.map, options.member)

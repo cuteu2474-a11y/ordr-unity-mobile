@@ -1,5 +1,5 @@
 {
-  "gameVersion": "S2 2.323[C]",
+  "gameVersion": "S2 2.331[R]",
   "difficulty": "nightmare",
   "mode": "otherworld",
   "sources": [
@@ -21,5 +21,12 @@
       "purpose": "악몽 권장 구성",
       "status": "게임 규칙과 권장 목표 구분 필요"
     }
-  ]
+  ],
+  "originalMap": {
+    "fileName": "ORDR_S2_2.331[R].w3x",
+    "title": "원피스랜덤디펜스R 2.331[R]",
+    "sizeBytes": 114758913,
+    "sha256": "d79290d342f941b486052762f32180fdca17c9e38562e51767859f0301581976",
+    "jassSha256": null
+  }
 }
