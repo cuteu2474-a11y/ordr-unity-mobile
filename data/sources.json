@@ -27,6 +27,63 @@
     "title": "원피스랜덤디펜스R 2.331[R]",
     "sizeBytes": 114758913,
     "sha256": "d79290d342f941b486052762f32180fdca17c9e38562e51767859f0301581976",
-    "jassSha256": null
+    "jassSha256": "e0f193b1924d0f53e33bb4d2c1f64e76d1bb47fe23cd723d0eea7bb44a0cbbcb",
+    "members": {
+      "war3map.j": {
+        "locale": 1042,
+        "bytes": 3127135,
+        "sha256": "e0f193b1924d0f53e33bb4d2c1f64e76d1bb47fe23cd723d0eea7bb44a0cbbcb"
+      },
+      "war3map.w3a": {
+        "locale": 0,
+        "bytes": 660257,
+        "sha256": "cf5733831e5da03cd24d3fdd26b5fdd9e5c71c2ab5d0e5937ae803c4f2226a3c"
+      },
+      "war3map.w3b": {
+        "locale": 0,
+        "bytes": 2611,
+        "sha256": "097cb54cfe87e7ca95f2e560bfb2e4f58847825d689ce9297f0d4a2f4a1a1c4c"
+      },
+      "war3map.w3d": {
+        "locale": 0,
+        "bytes": 10015,
+        "sha256": "fd6564c031546bea274ea810ec61f535154a1502746cb278951f2f72c2929023"
+      },
+      "war3map.w3h": {
+        "locale": 0,
+        "bytes": 53308,
+        "sha256": "b2aac51573c9c50ae45225a25a112555ec6fa87c13878e8155f2b274c8d688eb"
+      },
+      "war3map.w3i": {
+        "locale": 0,
+        "bytes": 649,
+        "sha256": "efb80440694ab7a152dd1874b3e8350c7967e912e7c7c11807490046d279d2ed"
+      },
+      "war3map.w3q": {
+        "locale": 0,
+        "bytes": 62680,
+        "sha256": "d146eeb452266d567f77b6295f39a8a196d2d458524a4cd559224e7d019882eb"
+      },
+      "war3map.w3t": {
+        "locale": 0,
+        "bytes": 3948,
+        "sha256": "f483566071b240a928d970d7caa9edb9d06c221a5764aab7abeed1e35eb37c6d"
+      },
+      "war3map.w3u": {
+        "locale": 0,
+        "bytes": 831562,
+        "sha256": "d70db5f364589966b966edd2cf80f3b4768a78dd381ce5acaa3c23c7e38021cb"
+      },
+      "war3map.wts": {
+        "locale": 0,
+        "bytes": 1830662,
+        "sha256": "f3a2ec1f8f30e6c500540f4264aa6f49aa6d4c6e7ed966a8bddc34f448822a76"
+      },
+      "war3mapMisc.txt": {
+        "locale": 0,
+        "bytes": 1183,
+        "sha256": "8428c5e040ac9a75ce37209145b25b6640c560f5d96e5f068e589946317bf140"
+      }
+    }
   }
 }

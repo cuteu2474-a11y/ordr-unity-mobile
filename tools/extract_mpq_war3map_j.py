@@ -92,7 +92,16 @@ def extract_member(path, member_name):
             raise ValueError("Invalid MPQ header")
         magic, header_size, archive_size, version, shift, hash_offset, \
             block_offset, hash_count, block_count = struct.unpack("<4s2I2H4I", header)
-        if magic != b"MPQ\x1a" or version != 0 or header_size < 32 or \
+        registered_member = None
+        if version == 1:
+            registry = Path(__file__).resolve().parents[1] / "data" / "sources.json"
+            original = json.loads(registry.read_text(encoding="utf-8"))["originalMap"]
+            if path.stat().st_size != original["sizeBytes"] or checksum(path) != original["sha256"]:
+                raise ValueError("Unrecognized version-1 archive layout")
+            registered_member = original["members"].get(member_name)
+            if registered_member is None:
+                raise ValueError("Member has no registered locale and digest")
+        if magic != b"MPQ\x1a" or version not in (0, 1) or header_size < 32 or \
                 hash_count < 1 or block_count < 1 or \
                 base + archive_size > path.stat().st_size:
             raise ValueError("Unsupported or truncated MPQ archive")
@@ -106,13 +115,33 @@ def extract_member(path, member_name):
         hash_b = mpq_hash(member_name, 2)
         matches = []
         for index in range(hash_count):
-            a, b, _, _, block_index = struct.unpack_from("<2I2HI", hashes, 16 * index)
+            a, b, locale, _, block_index = struct.unpack_from("<2I2HI", hashes, 16 * index)
             if a == hash_a and b == hash_b and block_index < block_count:
-                matches.append(block_index)
+                if registered_member is None or locale == registered_member["locale"]:
+                    matches.append(block_index)
         if len(matches) != 1:
             raise ValueError("Expected one %s; found %d" % (member_name, len(matches)))
         offset, packed, unpacked, flags = struct.unpack_from("<4I",
                                                              blocks, 16 * matches[0])
+        if registered_member is not None:
+            # The registered map stores these members as one encrypted sector
+            # preceded by an encrypted pair of offsets despite its flags.
+            if (flags != 0x81010200 or packed < 8 or
+                    base + offset + packed > path.stat().st_size or
+                    unpacked != registered_member["bytes"]):
+                raise ValueError("Unexpected registered member layout")
+            handle.seek(base + offset)
+            key = mpq_hash(member_name.rsplit("\\", 1)[-1], 3)
+            first, last = struct.unpack("<II", decrypt_table(handle.read(8), (key - 1) & MASK))
+            if (first, last) != (8, packed):
+                raise ValueError("Unexpected encrypted sector offsets")
+            sector = handle.read(packed - first)
+            words = len(sector) // 4 * 4
+            decoded = bytes(decrypt_table(sector[:words], key)) + sector[words:]
+            result = decompress_sector(decoded, unpacked)
+            if hashlib.sha256(result).hexdigest() != registered_member["sha256"]:
+                raise ValueError("Registered member checksum mismatch")
+            return result
         if not (flags & 0x80000000) or flags & 0x00010000 or \
                 base + offset + packed > path.stat().st_size:
             raise ValueError("Missing, encrypted or truncated " + member_name)
