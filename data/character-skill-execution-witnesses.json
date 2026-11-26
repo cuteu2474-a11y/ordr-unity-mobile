@@ -370,6 +370,138 @@
       "identityTokens": ["\"L-33\"", "\"크래커 비스킷\""],
       "effectIndexes": [0, 1],
       "note": "소유 아군 공격력+19%/공속+9%, 240초 재사용, 동일 대상 크래커 버프 중복 방지. 툴팁에 지속시간 부재로 소유자·전장 종속 무기한 Aura 모델이며 원본 지속·대상 선택 미검증."
+    },
+    {
+      "skillId": "E-06:skill:0",
+      "handlerFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelTooltipVolleys.cs",
+      "handlerSymbol": "ApplySourceOriginalViviSalvoPulse",
+      "entryFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceVolleySaveState.cs",
+      "entryCall": "ApplySourceOriginalViviSalvoPulse(actor, skill, p.HitIndex);",
+      "identityTokens": [
+        "\"E-06:skill:0\"",
+        "\"h057\"",
+        "500000, false"
+      ],
+      "effectIndexes": [
+        1
+      ],
+      "note": "B5s의 20회 예약마다 925 범위에서 두 번 추첨합니다. 보스를 포함한 비라인 대상에 50만 마법 피해. 도감은 보스만 명시합니다. 라인 고정 피해는 도감 10%와 실행식 (300000+최대HP×8%)×(1+레벨×5%)가 달라 효과 0의 일치 근거는 보류합니다."
+    },
+    {
+      "skillId": "E-12:skill:0",
+      "handlerFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelTooltipVolleys.cs",
+      "handlerSymbol": "ApplySourceOriginalHancockPulse",
+      "entryFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceVolleySaveState.cs",
+      "entryCall": "ApplySourceOriginalHancockPulse(\n                        actor",
+      "identityTokens": [
+        "\"E-12:skill:0\"",
+        "\"h05C\"",
+        "hit == 0 || hit == 24"
+      ],
+      "effectIndexes": [
+        0,
+        1,
+        2
+      ],
+      "note": "750 범위 25회 물리 36만·마법 5만과 단일 후속(라인 최대HP 16%, 그 밖은 30만)을 확인했습니다. 첫·마지막 2.5초 기절도 적용하나 저항 무시 계약과 특수 적 분류는 별도 대조가 필요합니다."
+    },
+    {
+      "skillId": "H-17:skill:0",
+      "handlerFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelAttackSkills.cs",
+      "handlerSymbol": "OnSourceModelScriptAttackDeclared",
+      "entryFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelEffects.cs",
+      "entryCall": "OnSourceModelScriptAttackDeclared(attacker,",
+      "identityTokens": [
+        "\"H-17\"",
+        "ExecuteSourceAkainuBossDeclared(actor, primary);",
+        "enragedMaxHealthPercent: 18"
+      ],
+      "effectIndexes": [
+        0,
+        1,
+        2
+      ],
+      "note": "Bq9 일반 직격 25만·스토리 추가 37.5만, Bq8 보스 중첩당 추가 250만, 광폭화 대상 최대HP 18% 분기를 확인했습니다. 범위는 코드 500·도감 450. 2.75초 단일 기절, 방어 및 Chaos 피해의 원작 동등성은 보류합니다."
+    },
+    {
+      "skillId": "L-11:skill:0",
+      "handlerFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelAttackSkills.cs",
+      "handlerSymbol": "OnSourceModelAfterSuccessfulBasicHit",
+      "entryFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelEffects.cs",
+      "entryCall": "OnSourceModelAfterSuccessfulBasicHit(attacker, rawcode, target, actual);",
+      "identityTokens": [
+        "\"Bso/HP25\"",
+        "script.OnProc, pinnedX, pinnedY, actual"
+      ],
+      "effectIndexes": [
+        0
+      ],
+      "note": "Bso/HP25 성공 평타의 실제 피해를 지연 광역 물리 타격의 피연산자로 전달합니다. 치명타·방어 처리의 원작 동등성은 미검증입니다."
+    },
+    {
+      "skillId": "L-11:skill:0",
+      "handlerFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelTooltipVolleys.cs",
+      "handlerSymbol": "ApplySourceModelMarcoFeatherFollowups",
+      "entryFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelAttackSkills.cs",
+      "entryCall": "ApplySourceModelMarcoFeatherFollowups(\n                                        actor",
+      "identityTokens": [
+        "\"L-11:skill:0\"",
+        "\"h02T\"",
+        "basePacket * .4"
+      ],
+      "effectIndexes": [
+        1,
+        2
+      ],
+      "note": "같은 타격에서 주 대상 40% 고정 피해와 반경 525 안의 다른 적 최대 7명에게 40만 마법 피해를 적용합니다."
+    },
+    {
+      "skillId": "TR-24:skill:2",
+      "handlerFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceKingKobySaveState.cs",
+      "handlerSymbol": "CreateKobyCloneHit",
+      "entryFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceKingKobySaveState.cs",
+      "entryCall": "CreateKobyCloneHit(p, actor, skill, component));",
+      "identityTokens": [
+        "\"TR-24\"",
+        "basicAttackExplosivePercent",
+        "singleMagicalDamagePerHit"
+      ],
+      "effectIndexes": [
+        0
+      ],
+      "note": "TR-24 전용 분기에서 생성한 5초 분신의 매 타격은 원래 소유자 평타·강화·버프를 읽어 폭발 피해 및 단일 마법 피해를 적용합니다. 원작 소환체와의 실측 대조는 미실시입니다."
+    },
+    {
+      "skillId": "I-02:skill:0",
+      "handlerFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelNextThirtyAttacks.cs",
+      "handlerSymbol": "ScheduleSourceModelLightningVolley",
+      "entryFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelNextThirtyAttacks.cs",
+      "entryCall": "ScheduleSourceModelLightningVolley(caster, accepted, targets);",
+      "identityTokens": [
+        "\"I-02:skill:0\"",
+        "300000 * scale"
+      ],
+      "effectIndexes": [
+        0
+      ],
+      "note": "시전 승인 후 3초에 11회로 나눠 적별 마법 30만×1~2를 예약합니다. 균등 타격 간격은 모바일 모델입니다."
+    },
+    {
+      "skillId": "L-34:skill:0",
+      "handlerFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelTwentyNinthSkills.cs",
+      "handlerSymbol": "ApplySourceModelTwentyNinthKingFire",
+      "entryFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelNextThirtyAttacks.cs",
+      "entryCall": "ApplySourceModelTwentyNinthKingFire(actor, primary, skill, targets);",
+      "identityTokens": [
+        "\"L-34:skill:0\"",
+        "damagePerTick"
+      ],
+      "effectIndexes": [
+        0,
+        1,
+        3
+      ],
+      "note": "마법 20만, 0.27초마다 10회 지속 피해, 2초 방어 감소 10을 확인했습니다. 방어 감소 20 자체는 적용하지만 독약과의 배타 처리가 보류되어 효과 2는 제외합니다."
     }
   ]
 }

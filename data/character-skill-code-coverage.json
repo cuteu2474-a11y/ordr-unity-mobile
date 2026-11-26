@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "sourceVersion": "S2 2.323[C]",
-  "sourceFingerprintSha256": "1a2388fe8f27806271dac2282bff20d8c47351c1d3ea752d921d5d4d0e7515bf",
+  "sourceFingerprintSha256": "620fd56e9994b39adc916d1131f03c6bd5585585f00be8cd24bfc0cf44323ec9",
   "classificationPolicy": "fail_closed_static_audit_no_execution_proof",
   "summary": {
     "profileUnits": 182,
     "skills": 554,
-    "components": 1122,
-    "validatedWitnesses": 20,
+    "components": 1124,
+    "validatedWitnesses": 35,
     "statusCounts": {
-      "model_witness": 16,
-      "partial_witness": 4,
-      "registration_only": 409,
-      "unresolved": 125
+      "model_witness": 27,
+      "partial_witness": 7,
+      "registration_only": 413,
+      "unresolved": 107
     },
     "possibleDuplicateEffects": 0,
     "unityExecutedSkills": 0,
@@ -105,8 +105,8 @@
       "unitRawcode": "h04U",
       "name": "마리아네트 전환",
       "trigger": "manual",
-      "status": "unresolved",
-      "statusKo": "⚪ 실행 경로 미확정",
+      "status": "registration_only",
+      "statusKo": "🔎 등록·호출 검토",
       "coveredEffectCount": 0,
       "totalEffectCount": 1,
       "effects": [
@@ -118,7 +118,13 @@
         }
       ],
       "witnesses": [],
-      "sourceReferences": [],
+      "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelTooltipManualActions.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        }
+      ],
       "potentialDuplicate": false,
       "unityExecuted": false,
       "androidExecuted": false,
@@ -132,8 +138,8 @@
       "unitRawcode": "h04U",
       "name": "꼼짝말란 마리아",
       "trigger": "periodic",
-      "status": "unresolved",
-      "statusKo": "⚪ 실행 경로 미확정",
+      "status": "registration_only",
+      "statusKo": "🔎 등록·호출 검토",
       "coveredEffectCount": 0,
       "totalEffectCount": 1,
       "effects": [
@@ -145,7 +151,13 @@
         }
       ],
       "witnesses": [],
-      "sourceReferences": [],
+      "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelTooltipManualActions.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_name"
+        }
+      ],
       "potentialDuplicate": false,
       "unityExecuted": false,
       "androidExecuted": false,
@@ -159,8 +171,8 @@
       "unitRawcode": "h04U",
       "name": "멈춰서란 마리아",
       "trigger": "passive",
-      "status": "unresolved",
-      "statusKo": "⚪ 실행 경로 미확정",
+      "status": "registration_only",
+      "statusKo": "🔎 등록·호출 검토",
       "coveredEffectCount": 0,
       "totalEffectCount": 1,
       "effects": [
@@ -172,7 +184,13 @@
         }
       ],
       "witnesses": [],
-      "sourceReferences": [],
+      "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelTooltipManualActions.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_name"
+        }
+      ],
       "potentialDuplicate": false,
       "unityExecuted": false,
       "androidExecuted": false,
@@ -186,8 +204,8 @@
       "unitRawcode": "h04U",
       "name": "타오르란 마리아",
       "trigger": "periodic",
-      "status": "unresolved",
-      "statusKo": "⚪ 실행 경로 미확정",
+      "status": "registration_only",
+      "statusKo": "🔎 등록·호출 검토",
       "coveredEffectCount": 0,
       "totalEffectCount": 2,
       "effects": [
@@ -205,7 +223,13 @@
         }
       ],
       "witnesses": [],
-      "sourceReferences": [],
+      "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelTooltipManualActions.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_name"
+        }
+      ],
       "potentialDuplicate": false,
       "unityExecuted": false,
       "androidExecuted": false,
@@ -516,26 +540,59 @@
       "unitRawcode": "h048",
       "name": "카미카제 랩",
       "trigger": "activeMana",
-      "status": "unresolved",
-      "statusKo": "⚪ 실행 경로 미확정",
-      "coveredEffectCount": 0,
+      "status": "model_witness",
+      "statusKo": "🟦 코드 근거(미검증)",
+      "coveredEffectCount": 2,
       "totalEffectCount": 2,
       "effects": [
         {
           "index": 0,
           "type": "explosive",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         },
         {
           "index": 1,
           "type": "stun",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         }
       ],
-      "witnesses": [],
-      "sourceReferences": [],
+      "witnesses": [
+        {
+          "handlerFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelNextThirtyAttacks.cs",
+          "handlerSymbol": "ApplySourcePeronaKamikaze",
+          "entryFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelNextThirtyAttacks.cs",
+          "entryCall": "ApplySourcePeronaKamikaze(caster, primary, accepted, targets);",
+          "effectIndexes": [
+            0,
+            1
+          ],
+          "note": "소유자 확인·100MP 공통 자원 차감 후 500범위 200만 폭발 피해와 일반 라인 1.5초 기절. 원본 주문 방어·면역/Unity 기동 미검증."
+        }
+      ],
+      "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/SourceModelNextThirtySkillCatalog.cs",
+          "kind": "registration",
+          "matching": "skill_id"
+        },
+        {
+          "file": "Assets/Scripts/Combat/SourceModelUnconnectedSkillCatalog.cs",
+          "kind": "registration",
+          "matching": "skill_name"
+        },
+        {
+          "file": "Assets/Scripts/Combat/CharacterActiveAbilities.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelNextThirtyAttacks.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        }
+      ],
       "potentialDuplicate": false,
       "unityExecuted": false,
       "androidExecuted": false,
@@ -625,6 +682,11 @@
       "witnesses": [],
       "sourceReferences": [
         {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceBulkOwnerSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
+        {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelAdditionalAutoSkills.cs",
           "kind": "runtime_candidate",
           "matching": "skill_id"
@@ -691,20 +753,37 @@
       "unitRawcode": "h09V",
       "name": "매 평타 추가 피해",
       "trigger": "onEveryHit",
-      "status": "unresolved",
-      "statusKo": "⚪ 실행 경로 미확정",
-      "coveredEffectCount": 0,
+      "status": "model_witness",
+      "statusKo": "🟦 코드 근거(미검증)",
+      "coveredEffectCount": 1,
       "totalEffectCount": 1,
       "effects": [
         {
           "index": 0,
           "type": "magical",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         }
       ],
-      "witnesses": [],
-      "sourceReferences": [],
+      "witnesses": [
+        {
+          "handlerFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelBurgessBasic.cs",
+          "handlerSymbol": "OnSourceModelBurgessSuccessfulBasicHit",
+          "entryFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelEffects.cs",
+          "entryCall": "OnSourceModelBurgessSuccessfulBasicHit(attacker, rawcode, target, actual);",
+          "effectIndexes": [
+            0
+          ],
+          "note": "원본 객체 h09V의 성공 기본 타격에서만 10만 마법·일반 적 타격 전 현재 HP 11% 폭발·특수 적 22만 추가 피해 실행. 퍼센트 11/10 구 버전 충돌 및 폭발 방어 타입/실기 미검증."
+        }
+      ],
+      "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelBurgessBasic.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        }
+      ],
       "potentialDuplicate": false,
       "unityExecuted": false,
       "androidExecuted": false,
@@ -718,30 +797,62 @@
       "unitRawcode": "h09V",
       "name": "파동 엘보",
       "trigger": "periodic",
-      "status": "registration_only",
-      "statusKo": "🔎 등록·호출 검토",
-      "coveredEffectCount": 0,
+      "status": "model_witness",
+      "statusKo": "🟦 코드 근거(미검증)",
+      "coveredEffectCount": 2,
       "totalEffectCount": 2,
       "effects": [
         {
           "index": 0,
           "type": "magical",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         },
         {
           "index": 1,
           "type": "stun",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         }
       ],
-      "witnesses": [],
+      "witnesses": [
+        {
+          "handlerFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelBurgessBasic.cs",
+          "handlerSymbol": "ApplySourceModelBurgessElbow",
+          "entryFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelAdditionalAutoSkills.cs",
+          "entryCall": "ApplySourceModelBurgessElbow(actor, primary, targets);",
+          "effectIndexes": [
+            0,
+            1
+          ],
+          "note": "바제스 h09V의 12초 주기 파동 엘보를 공통 주기 시계와 명중 이벤트에 연결. 평타 실제 피해 1만당 1초·주기당 최대 9초 감소, 대상 중심 425 범위의 마법36만/라인 현재HP36% 폭발/특수 적72만 마법 및 살아 있는 일반 적 2.5초 기절. 소수 피해 나눗셈·원본 발동 프레임/면역/기기 동작은 미검증."
+        }
+      ],
       "sourceReferences": [
         {
           "file": "Assets/Scripts/Combat/SourceModelTwentyFifthSkillCatalog.cs",
           "kind": "registration",
           "matching": "skill_name"
+        },
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceBulkOwnerSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelAdditionalAutoSkills.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelBurgessBasic.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
         }
       ],
       "potentialDuplicate": false,
@@ -786,6 +897,11 @@
         {
           "file": "Assets/Scripts/Unity/OrdrMobileTouchPanel.cs",
           "kind": "other_reference",
+          "matching": "skill_name"
+        },
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceCompositeFormSaveState.cs",
+          "kind": "runtime_candidate",
           "matching": "skill_name"
         },
         {
@@ -1025,6 +1141,11 @@
         {
           "file": "Assets/Scripts/Unity/OrdrMobileTouchPanel.cs",
           "kind": "other_reference",
+          "matching": "skill_name"
+        },
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceCompositeFormSaveState.cs",
+          "kind": "runtime_candidate",
           "matching": "skill_name"
         },
         {
@@ -1985,9 +2106,9 @@
       "unitRawcode": "h057",
       "name": "광역 난사",
       "trigger": "activeMana",
-      "status": "unresolved",
-      "statusKo": "⚪ 실행 경로 미확정",
-      "coveredEffectCount": 0,
+      "status": "partial_witness",
+      "statusKo": "🟨 일부 효과 근거",
+      "coveredEffectCount": 1,
       "totalEffectCount": 2,
       "effects": [
         {
@@ -1999,12 +2120,44 @@
         {
           "index": 1,
           "type": "magical",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         }
       ],
-      "witnesses": [],
-      "sourceReferences": [],
+      "witnesses": [
+        {
+          "handlerFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelTooltipVolleys.cs",
+          "handlerSymbol": "ApplySourceOriginalViviSalvoPulse",
+          "entryFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceVolleySaveState.cs",
+          "entryCall": "ApplySourceOriginalViviSalvoPulse(actor, skill, p.HitIndex);",
+          "effectIndexes": [
+            1
+          ],
+          "note": "B5s의 20회 예약마다 925 범위에서 두 번 추첨합니다. 보스를 포함한 비라인 대상에 50만 마법 피해. 도감은 보스만 명시합니다. 라인 고정 피해는 도감 10%와 실행식 (300000+최대HP×8%)×(1+레벨×5%)가 달라 효과 0의 일치 근거는 보류합니다."
+        }
+      ],
+      "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/SourceModelTooltipVolleyCatalog.cs",
+          "kind": "registration",
+          "matching": "skill_id"
+        },
+        {
+          "file": "Assets/Scripts/Combat/SourceModelUnconnectedSkillCatalog.cs",
+          "kind": "registration",
+          "matching": "skill_name"
+        },
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelTooltipVolleys.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceVolleySaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        }
+      ],
       "potentialDuplicate": false,
       "unityExecuted": false,
       "androidExecuted": false,
@@ -2018,8 +2171,8 @@
       "unitRawcode": "h057",
       "name": "알라바스타 강화",
       "trigger": "manual",
-      "status": "unresolved",
-      "statusKo": "⚪ 실행 경로 미확정",
+      "status": "registration_only",
+      "statusKo": "🔎 등록·호출 검토",
       "coveredEffectCount": 0,
       "totalEffectCount": 1,
       "effects": [
@@ -2031,7 +2184,13 @@
         }
       ],
       "witnesses": [],
-      "sourceReferences": [],
+      "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelTooltipManualActions.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        }
+      ],
       "potentialDuplicate": false,
       "unityExecuted": false,
       "androidExecuted": false,
@@ -3296,6 +3455,11 @@
           "matching": "skill_id"
         },
         {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceCompositeSkillSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
+        {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelEighthSkills.cs",
           "kind": "runtime_candidate",
           "matching": "skill_id"
@@ -3369,28 +3533,28 @@
       "unitRawcode": "h05C",
       "name": "마나 25회 타격",
       "trigger": "activeMana",
-      "status": "unresolved",
-      "statusKo": "⚪ 실행 경로 미확정",
-      "coveredEffectCount": 0,
+      "status": "partial_witness",
+      "statusKo": "🟨 일부 효과 근거",
+      "coveredEffectCount": 3,
       "totalEffectCount": 4,
       "effects": [
         {
           "index": 0,
           "type": "physical",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         },
         {
           "index": 1,
           "type": "magical",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         },
         {
           "index": 2,
           "type": "magical",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         },
         {
           "index": 3,
@@ -3399,8 +3563,42 @@
           "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
         }
       ],
-      "witnesses": [],
-      "sourceReferences": [],
+      "witnesses": [
+        {
+          "handlerFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelTooltipVolleys.cs",
+          "handlerSymbol": "ApplySourceOriginalHancockPulse",
+          "entryFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceVolleySaveState.cs",
+          "entryCall": "ApplySourceOriginalHancockPulse(\n                        actor",
+          "effectIndexes": [
+            0,
+            1,
+            2
+          ],
+          "note": "750 범위 25회 물리 36만·마법 5만과 단일 후속(라인 최대HP 16%, 그 밖은 30만)을 확인했습니다. 첫·마지막 2.5초 기절도 적용하나 저항 무시 계약과 특수 적 분류는 별도 대조가 필요합니다."
+        }
+      ],
+      "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/SourceModelTooltipVolleyCatalog.cs",
+          "kind": "registration",
+          "matching": "skill_id"
+        },
+        {
+          "file": "Assets/Scripts/Combat/SourceModelUnconnectedSkillCatalog.cs",
+          "kind": "registration",
+          "matching": "skill_name"
+        },
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelTooltipVolleys.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceVolleySaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        }
+      ],
       "potentialDuplicate": false,
       "unityExecuted": false,
       "androidExecuted": false,
@@ -4410,28 +4608,28 @@
       "unitRawcode": "h03Z",
       "name": "명구",
       "trigger": "onAttack",
-      "status": "unresolved",
-      "statusKo": "⚪ 실행 경로 미확정",
-      "coveredEffectCount": 0,
+      "status": "partial_witness",
+      "statusKo": "🟨 일부 효과 근거",
+      "coveredEffectCount": 3,
       "totalEffectCount": 4,
       "effects": [
         {
           "index": 0,
           "type": "damage",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         },
         {
           "index": 1,
           "type": "magical",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         },
         {
           "index": 2,
           "type": "fixed",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         },
         {
           "index": 3,
@@ -4440,7 +4638,20 @@
           "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
         }
       ],
-      "witnesses": [],
+      "witnesses": [
+        {
+          "handlerFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelAttackSkills.cs",
+          "handlerSymbol": "OnSourceModelScriptAttackDeclared",
+          "entryFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelEffects.cs",
+          "entryCall": "OnSourceModelScriptAttackDeclared(attacker,",
+          "effectIndexes": [
+            0,
+            1,
+            2
+          ],
+          "note": "Bq9 일반 직격 25만·스토리 추가 37.5만, Bq8 보스 중첩당 추가 250만, 광폭화 대상 최대HP 18% 분기를 확인했습니다. 범위는 코드 500·도감 450. 2.75초 단일 기절, 방어 및 Chaos 피해의 원작 동등성은 보류합니다."
+        }
+      ],
       "sourceReferences": [],
       "potentialDuplicate": false,
       "unityExecuted": false,
@@ -5068,19 +5279,30 @@
       "unitRawcode": "h04D",
       "name": "마나 낙뢰",
       "trigger": "activeMana",
-      "status": "registration_only",
-      "statusKo": "🔎 등록·호출 검토",
-      "coveredEffectCount": 0,
+      "status": "model_witness",
+      "statusKo": "🟦 코드 근거(미검증)",
+      "coveredEffectCount": 1,
       "totalEffectCount": 1,
       "effects": [
         {
           "index": 0,
           "type": "magical",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         }
       ],
-      "witnesses": [],
+      "witnesses": [
+        {
+          "handlerFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelNextThirtyAttacks.cs",
+          "handlerSymbol": "ScheduleSourceModelLightningVolley",
+          "entryFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelNextThirtyAttacks.cs",
+          "entryCall": "ScheduleSourceModelLightningVolley(caster, accepted, targets);",
+          "effectIndexes": [
+            0
+          ],
+          "note": "시전 승인 후 3초에 11회로 나눠 적별 마법 30만×1~2를 예약합니다. 균등 타격 간격은 모바일 모델입니다."
+        }
+      ],
       "sourceReferences": [
         {
           "file": "Assets/Scripts/Combat/SourceModelNextThirtySkillCatalog.cs",
@@ -5190,6 +5412,16 @@
       ],
       "witnesses": [],
       "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceBulkDelayedSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceBulkOwnerSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
         {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelBulkAutoSkills.cs",
           "kind": "runtime_candidate",
@@ -6155,26 +6387,59 @@
       "unitRawcode": "h04E",
       "name": "체력 소모 폭발 공격",
       "trigger": "activeHealth",
-      "status": "unresolved",
-      "statusKo": "⚪ 실행 경로 미확정",
-      "coveredEffectCount": 0,
+      "status": "model_witness",
+      "statusKo": "🟦 코드 근거(미검증)",
+      "coveredEffectCount": 2,
       "totalEffectCount": 2,
       "effects": [
         {
           "index": 0,
           "type": "magicalDamageOverTime",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         },
         {
           "index": 1,
           "type": "magical",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         }
       ],
-      "witnesses": [],
-      "sourceReferences": [],
+      "witnesses": [
+        {
+          "handlerFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelSengokuExplosion.cs",
+          "handlerSymbol": "ScheduleSourceModelSengokuExplosion",
+          "entryFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelNextThirtyAttacks.cs",
+          "entryCall": "ScheduleSourceModelSengokuExplosion(caster, primary, accepted);",
+          "effectIndexes": [
+            0,
+            1
+          ],
+          "note": "체력 75를 한 번 차감해 450 범위 1초 총 200만 마법 피해와 300 범위 최종 폭발 200만을 예약. 0.1초 분할은 모바일 연습 모델이며 원본 틱 간격·방어·실기 검증은 미실시."
+        }
+      ],
+      "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/SourceModelNextThirtySkillCatalog.cs",
+          "kind": "registration",
+          "matching": "skill_id"
+        },
+        {
+          "file": "Assets/Scripts/Combat/SourceModelUnconnectedSkillCatalog.cs",
+          "kind": "registration",
+          "matching": "skill_name"
+        },
+        {
+          "file": "Assets/Scripts/Combat/CharacterActiveAbilities.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelNextThirtyAttacks.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        }
+      ],
       "potentialDuplicate": false,
       "unityExecuted": false,
       "androidExecuted": false,
@@ -6803,20 +7068,47 @@
       "unitRawcode": "h04G",
       "name": "직선 마법 공격",
       "trigger": "onAttack",
-      "status": "unresolved",
-      "statusKo": "⚪ 실행 경로 미확정",
-      "coveredEffectCount": 0,
+      "status": "model_witness",
+      "statusKo": "🟦 코드 근거(미검증)",
+      "coveredEffectCount": 1,
       "totalEffectCount": 1,
       "effects": [
         {
           "index": 0,
           "type": "magical",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         }
       ],
-      "witnesses": [],
-      "sourceReferences": [],
+      "witnesses": [
+        {
+          "handlerFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelNextThirtyAttacks.cs",
+          "handlerSymbol": "ApplySourceModelNextThirtySkill",
+          "entryFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelNextThirtyAttacks.cs",
+          "entryCall": "ApplySourceModelNextThirtySkill(actor, primary, skill, targets,",
+          "effectIndexes": [
+            0
+          ],
+          "note": "제트 h04G의 6.5% 직선 마법 공격을 공격 선언 시 330 폭의 직선 회랑에 연결. 마법 피해 100만, 보스에 한해 100% 추가. 원본 사거리·방어·난수 순서 및 실기 검증은 미실시."
+        }
+      ],
+      "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/SourceModelNextThirtySkillCatalog.cs",
+          "kind": "registration",
+          "matching": "skill_id"
+        },
+        {
+          "file": "Assets/Scripts/Combat/SourceModelUnconnectedSkillCatalog.cs",
+          "kind": "registration",
+          "matching": "skill_name"
+        },
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelNextThirtyAttacks.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        }
+      ],
       "potentialDuplicate": false,
       "unityExecuted": false,
       "androidExecuted": false,
@@ -6830,26 +7122,59 @@
       "unitRawcode": "h04G",
       "name": "차지 버스트",
       "trigger": "onAttack",
-      "status": "unresolved",
-      "statusKo": "⚪ 실행 경로 미확정",
-      "coveredEffectCount": 0,
+      "status": "model_witness",
+      "statusKo": "🟦 코드 근거(미검증)",
+      "coveredEffectCount": 2,
       "totalEffectCount": 2,
       "effects": [
         {
           "index": 0,
           "type": "selfBuff",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         },
         {
           "index": 1,
           "type": "magical",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         }
       ],
-      "witnesses": [],
-      "sourceReferences": [],
+      "witnesses": [
+        {
+          "handlerFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelZephyrCharge.cs",
+          "handlerSymbol": "ActivateSourceModelZephyrCharge",
+          "entryFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelNextThirtyAttacks.cs",
+          "entryCall": "ActivateSourceModelZephyrCharge(actor, primary, skill,",
+          "effectIndexes": [
+            0,
+            1
+          ],
+          "note": "제트 h04G의 10% 차지 버스트를 시전자/전장에 묶인 0.7초 상태로 연결. 활성 중 선언된 평타마다 원형 500 범위 40만 마법 및 지정 단일 대상 125만 추가 피해를 한 번씩 적용. 원본 애니메이션 시점·재발동 상세·실기 검증은 미실시."
+        }
+      ],
+      "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/SourceModelNextThirtySkillCatalog.cs",
+          "kind": "registration",
+          "matching": "skill_id"
+        },
+        {
+          "file": "Assets/Scripts/Combat/SourceModelUnconnectedSkillCatalog.cs",
+          "kind": "registration",
+          "matching": "skill_name"
+        },
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelNextThirtyAttacks.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelZephyrCharge.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        }
+      ],
       "potentialDuplicate": false,
       "unityExecuted": false,
       "androidExecuted": false,
@@ -7287,6 +7612,11 @@
       ],
       "witnesses": [],
       "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceAdditionalTimedSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
         {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelAdditionalAutoSkills.cs",
           "kind": "runtime_candidate",
@@ -8135,32 +8465,60 @@
       "unitRawcode": "h02T",
       "name": "깃털폭격",
       "trigger": "activeHealth",
-      "status": "unresolved",
-      "statusKo": "⚪ 실행 경로 미확정",
-      "coveredEffectCount": 0,
+      "status": "model_witness",
+      "statusKo": "🟦 코드 근거(미검증)",
+      "coveredEffectCount": 3,
       "totalEffectCount": 3,
       "effects": [
         {
           "index": 0,
           "type": "physical",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         },
         {
           "index": 1,
           "type": "fixed",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         },
         {
           "index": 2,
           "type": "magical",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         }
       ],
-      "witnesses": [],
-      "sourceReferences": [],
+      "witnesses": [
+        {
+          "handlerFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelAttackSkills.cs",
+          "handlerSymbol": "OnSourceModelAfterSuccessfulBasicHit",
+          "entryFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelEffects.cs",
+          "entryCall": "OnSourceModelAfterSuccessfulBasicHit(attacker, rawcode, target, actual);",
+          "effectIndexes": [
+            0
+          ],
+          "note": "Bso/HP25 성공 평타의 실제 피해를 지연 광역 물리 타격의 피연산자로 전달합니다. 치명타·방어 처리의 원작 동등성은 미검증입니다."
+        },
+        {
+          "handlerFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelTooltipVolleys.cs",
+          "handlerSymbol": "ApplySourceModelMarcoFeatherFollowups",
+          "entryFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelAttackSkills.cs",
+          "entryCall": "ApplySourceModelMarcoFeatherFollowups(\n                                        actor",
+          "effectIndexes": [
+            1,
+            2
+          ],
+          "note": "같은 타격에서 주 대상 40% 고정 피해와 반경 525 안의 다른 적 최대 7명에게 40만 마법 피해를 적용합니다."
+        }
+      ],
+      "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelTooltipVolleys.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        }
+      ],
       "potentialDuplicate": false,
       "unityExecuted": false,
       "androidExecuted": false,
@@ -8363,8 +8721,8 @@
       "unitRawcode": "h08S",
       "name": "미러미러열매",
       "trigger": "manual",
-      "status": "unresolved",
-      "statusKo": "⚪ 실행 경로 미확정",
+      "status": "registration_only",
+      "statusKo": "🔎 등록·호출 검토",
       "coveredEffectCount": 0,
       "totalEffectCount": 2,
       "effects": [
@@ -8382,7 +8740,13 @@
         }
       ],
       "witnesses": [],
-      "sourceReferences": [],
+      "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelTooltipManualActions.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        }
+      ],
       "potentialDuplicate": false,
       "unityExecuted": false,
       "androidExecuted": false,
@@ -8626,6 +8990,11 @@
       "witnesses": [],
       "sourceReferences": [
         {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceCompositeSkillSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
+        {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelEighthSkills.cs",
           "kind": "runtime_candidate",
           "matching": "skill_id"
@@ -8814,6 +9183,11 @@
       ],
       "sourceReferences": [
         {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_name"
+        },
+        {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelOriginalSpecials.cs",
           "kind": "runtime_candidate",
           "matching": "skill_name"
@@ -8857,6 +9231,11 @@
         }
       ],
       "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_name"
+        },
         {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelManualUtility.cs",
           "kind": "runtime_candidate",
@@ -9152,6 +9531,11 @@
       "witnesses": [],
       "sourceReferences": [
         {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_name"
+        },
+        {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelIndependentAttacks.cs",
           "kind": "runtime_candidate",
           "matching": "skill_name"
@@ -9216,6 +9600,11 @@
       ],
       "witnesses": [],
       "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceBulkOwnerSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
         {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelBulkAutoSkills.cs",
           "kind": "runtime_candidate",
@@ -10134,9 +10523,14 @@
       ],
       "sourceReferences": [
         {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelManualUtility.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
+        {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelOriginalSpecials.cs",
           "kind": "runtime_candidate",
-          "matching": "skill_name"
+          "matching": "skill_id"
         }
       ],
       "potentialDuplicate": false,
@@ -10152,9 +10546,9 @@
       "unitRawcode": "h030",
       "name": "전이",
       "trigger": "manual",
-      "status": "partial_witness",
-      "statusKo": "🟨 일부 효과 근거",
-      "coveredEffectCount": 1,
+      "status": "model_witness",
+      "statusKo": "🟦 코드 근거(미검증)",
+      "coveredEffectCount": 2,
       "totalEffectCount": 2,
       "effects": [
         {
@@ -10166,8 +10560,8 @@
         {
           "index": 1,
           "type": "castOwnedStunSkill",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         }
       ],
       "witnesses": [
@@ -10177,9 +10571,10 @@
           "entryFile": "Assets/Scripts/Unity/OrdrCharacterCombatController.cs",
           "entryCall": "Combat.AutoCastSourceModelManualUtility();",
           "effectIndexes": [
-            0
+            0,
+            1
           ],
-          "note": "같은 라인 반경275 적을 시전자 앞쪽으로 이동시키는 모바일 결과 모델. 보유 스턴 기술의 네이티브 시전은 보류."
+          "note": "같은 라인 반경275 전방 이동 후 소유 발바닥 기술(범위500, 20만 마법피해·1.4초 라인 기절)을 10% 재추첨 없이 한 번 모델 시전. 원본 네이티브 시점·면역은 미검증."
         }
       ],
       "sourceReferences": [
@@ -10229,26 +10624,44 @@
       "unitRawcode": "h03H",
       "name": "크래커 비스킷",
       "trigger": "manual",
-      "status": "unresolved",
-      "statusKo": "⚪ 실행 경로 미확정",
-      "coveredEffectCount": 0,
+      "status": "model_witness",
+      "statusKo": "🟦 코드 근거(미검증)",
+      "coveredEffectCount": 2,
       "totalEffectCount": 2,
       "effects": [
         {
           "index": 0,
           "type": "allyAttackPowerBuff",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         },
         {
           "index": 1,
           "type": "allyAttackSpeedBuff",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         }
       ],
-      "witnesses": [],
-      "sourceReferences": [],
+      "witnesses": [
+        {
+          "handlerFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelManualSupport.cs",
+          "handlerSymbol": "ApplySourceManualSupport",
+          "entryFile": "Assets/Scripts/Unity/OrdrCharacterCombatController.cs",
+          "entryCall": "Combat.AutoCastSourceManualSupportAndBurst();",
+          "effectIndexes": [
+            0,
+            1
+          ],
+          "note": "소유 아군 공격력+19%/공속+9%, 240초 재사용, 동일 대상 크래커 버프 중복 방지. 툴팁에 지속시간 부재로 소유자·전장 종속 무기한 Aura 모델이며 원본 지속·대상 선택 미검증."
+        }
+      ],
+      "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelManualSupport.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        }
+      ],
       "potentialDuplicate": false,
       "unityExecuted": false,
       "androidExecuted": false,
@@ -10262,22 +10675,22 @@
       "unitRawcode": "h0AH",
       "name": "화재",
       "trigger": "onAttack",
-      "status": "registration_only",
-      "statusKo": "🔎 등록·호출 검토",
-      "coveredEffectCount": 0,
+      "status": "partial_witness",
+      "statusKo": "🟨 일부 효과 근거",
+      "coveredEffectCount": 3,
       "totalEffectCount": 4,
       "effects": [
         {
           "index": 0,
           "type": "magical",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         },
         {
           "index": 1,
           "type": "magicalDoT",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         },
         {
           "index": 2,
@@ -10288,11 +10701,24 @@
         {
           "index": 3,
           "type": "armorReduction",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         }
       ],
-      "witnesses": [],
+      "witnesses": [
+        {
+          "handlerFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelTwentyNinthSkills.cs",
+          "handlerSymbol": "ApplySourceModelTwentyNinthKingFire",
+          "entryFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelNextThirtyAttacks.cs",
+          "entryCall": "ApplySourceModelTwentyNinthKingFire(actor, primary, skill, targets);",
+          "effectIndexes": [
+            0,
+            1,
+            3
+          ],
+          "note": "마법 20만, 0.27초마다 10회 지속 피해, 2초 방어 감소 10을 확인했습니다. 방어 감소 20 자체는 적용하지만 독약과의 배타 처리가 보류되어 효과 2는 제외합니다."
+        }
+      ],
       "sourceReferences": [
         {
           "file": "Assets/Scripts/Combat/SourceModelTwentyNinthSkillCatalog.cs",
@@ -10302,6 +10728,11 @@
         {
           "file": "Assets/Scripts/Combat/SourceModelUnconnectedSkillCatalog.cs",
           "kind": "registration",
+          "matching": "skill_name"
+        },
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceCompositeSkillSaveState.cs",
+          "kind": "runtime_candidate",
           "matching": "skill_name"
         },
         {
@@ -10674,8 +11105,8 @@
       "unitRawcode": "h0CM",
       "name": "사랑의도시락(B)",
       "trigger": "manual",
-      "status": "unresolved",
-      "statusKo": "⚪ 실행 경로 미확정",
+      "status": "registration_only",
+      "statusKo": "🔎 등록·호출 검토",
       "coveredEffectCount": 0,
       "totalEffectCount": 1,
       "effects": [
@@ -10687,7 +11118,13 @@
         }
       ],
       "witnesses": [],
-      "sourceReferences": [],
+      "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelTooltipManualActions.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        }
+      ],
       "potentialDuplicate": false,
       "unityExecuted": false,
       "androidExecuted": false,
@@ -11024,7 +11461,7 @@
       "status": "registration_only",
       "statusKo": "🔎 등록·호출 검토",
       "coveredEffectCount": 0,
-      "totalEffectCount": 2,
+      "totalEffectCount": 3,
       "effects": [
         {
           "index": 0,
@@ -11035,6 +11472,12 @@
         {
           "index": 1,
           "type": "fixed",
+          "evidence": "needs_review",
+          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+        },
+        {
+          "index": 2,
+          "type": "magical",
           "evidence": "needs_review",
           "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
         }
@@ -11063,7 +11506,7 @@
       "status": "registration_only",
       "statusKo": "🔎 등록·호출 검토",
       "coveredEffectCount": 0,
-      "totalEffectCount": 3,
+      "totalEffectCount": 4,
       "effects": [
         {
           "index": 0,
@@ -11080,6 +11523,12 @@
         {
           "index": 2,
           "type": "stun",
+          "evidence": "needs_review",
+          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+        },
+        {
+          "index": 3,
+          "type": "magical",
           "evidence": "needs_review",
           "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
         }
@@ -11223,6 +11672,11 @@
       ],
       "witnesses": [],
       "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_name"
+        },
         {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelIndependentAttacks.cs",
           "kind": "runtime_candidate",
@@ -11705,6 +12159,11 @@
       "witnesses": [],
       "sourceReferences": [
         {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceCompositeSkillSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
+        {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelEighthSkills.cs",
           "kind": "runtime_candidate",
           "matching": "skill_id"
@@ -12077,6 +12536,11 @@
           "matching": "skill_name"
         },
         {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceCompositeFormSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_name"
+        },
+        {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelEleventhForms.cs",
           "kind": "runtime_candidate",
           "matching": "skill_id"
@@ -12204,6 +12668,11 @@
           "matching": "skill_name"
         },
         {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceCompositeSkillSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_name"
+        },
+        {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelTwelfthForms.cs",
           "kind": "runtime_candidate",
           "matching": "skill_id"
@@ -12242,6 +12711,11 @@
       ],
       "witnesses": [],
       "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceCompositeSkillSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_name"
+        },
         {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelTwelfthForms.cs",
           "kind": "runtime_candidate",
@@ -12342,6 +12816,11 @@
       "witnesses": [],
       "sourceReferences": [
         {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceBulkOwnerSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
+        {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelBulkAutoSkills.cs",
           "kind": "runtime_candidate",
           "matching": "skill_id"
@@ -12392,6 +12871,11 @@
       ],
       "witnesses": [],
       "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceBulkDelayedSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
         {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelBulkAutoSkills.cs",
           "kind": "runtime_candidate",
@@ -12924,6 +13408,11 @@
       "witnesses": [],
       "sourceReferences": [
         {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceBulkOwnerSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
+        {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelAdditionalAutoSkills.cs",
           "kind": "runtime_candidate",
           "matching": "skill_id"
@@ -13006,6 +13495,11 @@
       ],
       "witnesses": [],
       "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceBulkDelayedSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
         {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelBulkAutoSkills.cs",
           "kind": "runtime_candidate",
@@ -13279,6 +13773,11 @@
           "matching": "skill_name"
         },
         {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceBulkDelayedSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
+        {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelBulkAutoSkills.cs",
           "kind": "runtime_candidate",
           "matching": "skill_id"
@@ -13361,6 +13860,11 @@
       ],
       "witnesses": [],
       "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceCompositeSkillSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
         {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelEighthSkills.cs",
           "kind": "runtime_candidate",
@@ -13603,6 +14107,11 @@
       ],
       "witnesses": [],
       "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceBulkOwnerSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
         {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelBulkAutoSkills.cs",
           "kind": "runtime_candidate",
@@ -15241,6 +15750,11 @@
       ],
       "witnesses": [],
       "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceAdditionalTimedSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
         {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelAdditionalAutoSkills.cs",
           "kind": "runtime_candidate",
@@ -17196,6 +17710,11 @@
       "witnesses": [],
       "sourceReferences": [
         {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceBulkDelayedSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
+        {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelBulkAutoSkills.cs",
           "kind": "runtime_candidate",
           "matching": "skill_id"
@@ -17241,6 +17760,11 @@
       "witnesses": [],
       "sourceReferences": [
         {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceBulkDelayedSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
+        {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelBulkAutoSkills.cs",
           "kind": "runtime_candidate",
           "matching": "skill_id"
@@ -17259,8 +17783,8 @@
       "unitRawcode": "H090",
       "name": "직선 마법 공격",
       "trigger": "onAttack",
-      "status": "unresolved",
-      "statusKo": "⚪ 실행 경로 미확정",
+      "status": "registration_only",
+      "statusKo": "🔎 등록·호출 검토",
       "coveredEffectCount": 0,
       "totalEffectCount": 1,
       "effects": [
@@ -17272,7 +17796,18 @@
         }
       ],
       "witnesses": [],
-      "sourceReferences": [],
+      "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/SourceModelNextThirtySkillCatalog.cs",
+          "kind": "registration",
+          "matching": "skill_name"
+        },
+        {
+          "file": "Assets/Scripts/Combat/SourceModelUnconnectedSkillCatalog.cs",
+          "kind": "registration",
+          "matching": "skill_name"
+        }
+      ],
       "potentialDuplicate": false,
       "unityExecuted": false,
       "androidExecuted": false,
@@ -17363,6 +17898,11 @@
       ],
       "witnesses": [],
       "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceBulkOwnerSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
         {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelAdditionalAutoSkills.cs",
           "kind": "runtime_candidate",
@@ -17524,6 +18064,11 @@
       ],
       "witnesses": [],
       "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceCompositeFormSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_name"
+        },
         {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelTenthForms.cs",
           "kind": "runtime_candidate",
@@ -18102,6 +18647,11 @@
       ],
       "witnesses": [],
       "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceCompositeFormSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_name"
+        },
         {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelTenthForms.cs",
           "kind": "runtime_candidate",
@@ -19486,6 +20036,11 @@
       "witnesses": [],
       "sourceReferences": [
         {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceCompositeSkillSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
+        {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelEighthSkills.cs",
           "kind": "runtime_candidate",
           "matching": "skill_id"
@@ -19524,6 +20079,11 @@
       ],
       "witnesses": [],
       "sourceReferences": [
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceCompositeSkillSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
         {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelEighthSkills.cs",
           "kind": "runtime_candidate",
@@ -19730,6 +20290,11 @@
       "sourceReferences": [
         {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelTemporarySkills.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_name"
+        },
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceTemporaryOwnerSaveState.cs",
           "kind": "runtime_candidate",
           "matching": "skill_name"
         }
@@ -20368,6 +20933,11 @@
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelTemporarySkills.cs",
           "kind": "runtime_candidate",
           "matching": "skill_id"
+        },
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceTemporaryOwnerSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
         }
       ],
       "potentialDuplicate": false,
@@ -20800,6 +21370,11 @@
           "matching": "skill_name"
         },
         {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceAdditionalTimedSaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
+        {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelNextThirtyAttacks.cs",
           "kind": "runtime_candidate",
           "matching": "skill_id"
@@ -21039,6 +21614,11 @@
         {
           "file": "Assets/Scripts/Unity/OrdrMobileTouchPanel.cs",
           "kind": "other_reference",
+          "matching": "skill_name"
+        },
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceCompositeFormSaveState.cs",
+          "kind": "runtime_candidate",
           "matching": "skill_name"
         },
         {
@@ -21666,19 +22246,30 @@
       "unitRawcode": "H0CO",
       "name": "콤비네이션 어택",
       "trigger": "onAttack",
-      "status": "registration_only",
-      "statusKo": "🔎 등록·호출 검토",
-      "coveredEffectCount": 0,
+      "status": "model_witness",
+      "statusKo": "🟦 코드 근거(미검증)",
+      "coveredEffectCount": 1,
       "totalEffectCount": 1,
       "effects": [
         {
           "index": 0,
           "type": "summon",
-          "evidence": "needs_review",
-          "note": "미구현 확정 아님: 구체 실행 경로 조사 필요"
+          "evidence": "code_witness",
+          "note": "코드 연결 증거이며 실행·원작 결과 검증이 아님"
         }
       ],
-      "witnesses": [],
+      "witnesses": [
+        {
+          "handlerFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceKingKobySaveState.cs",
+          "handlerSymbol": "CreateKobyCloneHit",
+          "entryFile": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceKingKobySaveState.cs",
+          "entryCall": "CreateKobyCloneHit(p, actor, skill, component));",
+          "effectIndexes": [
+            0
+          ],
+          "note": "TR-24 전용 분기에서 생성한 5초 분신의 매 타격은 원래 소유자 평타·강화·버프를 읽어 폭발 피해 및 단일 마법 피해를 적용합니다. 원작 소환체와의 실측 대조는 미실시입니다."
+        }
+      ],
       "sourceReferences": [
         {
           "file": "Assets/Scripts/Combat/SourceModelNextThirtySkillCatalog.cs",
@@ -21691,9 +22282,19 @@
           "matching": "skill_name"
         },
         {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceKingKobySaveState.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_id"
+        },
+        {
           "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelNextThirtyAttacks.cs",
           "kind": "runtime_candidate",
           "matching": "skill_id"
+        },
+        {
+          "file": "Assets/Scripts/Combat/CharacterCombatRuntime.SourceModelTemporarySkills.cs",
+          "kind": "runtime_candidate",
+          "matching": "skill_name"
         }
       ],
       "potentialDuplicate": false,
